@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student CRUD</title>
+</head>
+<body>
+
+<h2>Student CRUD Application</h2>
+
+<h3>Add / Update Student</h3>
+<input id="id" placeholder="ID (for update)">
+<br><br>
+<input id="name" placeholder="Name">
+<input id="department" placeholder="Department">
+<input id="email" placeholder="Email">
+<br><br>
+<button onclick="addStudent()">Add Student</button>
+<button onclick="updateStudent()">Update Student</button>
+
+<h3>Student List</h3>
+<button onclick="loadStudents()">Load Students</button>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>DEPT</th>
+            <th>EMAIL</th>
+            <th>ACTION</th>
+        </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+</table>
+
+<script>
+function loadStudents() {
+    fetch('/students')
+        .then(res => res.json())
+        .then(data => {
+            const table = document.getElementById('studentTable');
+            table.innerHTML = '';
+            data.forEach(s => {
+                table.innerHTML += `
+                    <tr>
+                        <td>${s.id}</td>
+                        <td>${s.name}</td>
+                        <td>${s.department}</td>
+                        <td>${s.email}</td>
+                        <td>
+                            <button onclick="deleteStudent(${s.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        });
+}
+
+function addStudent() {
+    const student = {
+        name: document.getElementById('name').value,
+        department: document.getElementById('department').value,
+        email: document.getElementById('email').value
+    };
+
+    fetch('/students', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(student)
+    }).then(loadStudents);
+}
+
+function updateStudent() {
+    const studentId = document.getElementById('id').value;
+
+    const student = {
+        name: document.getElementById('name').value,
+        department: document.getElementById('department').value,
+        email: document.getElementById('email').value
+    };
+
+    fetch(`/students/${studentId}`, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(student)
+    }).then(loadStudents);
+}
+
+function deleteStudent(id) {
+    fetch(`/students/${id}`, {
+        method: 'DELETE'
+    }).then(loadStudents);
+}
+</script>
+
+</body>
+</html>
