@@ -2,36 +2,87 @@
 <html>
 <head>
     <title>Student CRUD</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;   /* horizontal center */
+            align-items: center;       /* vertical center */
+            min-height: 100vh;         /* full screen height */
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 500px;
+            text-align: center;
+        }
+
+        input {
+            margin: 5px;
+            padding: 6px;
+            width: 90%;
+        }
+
+        button {
+            margin: 5px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px;
+        }
+    </style>
 </head>
+
 <body>
 
-<h2>Student CRUD Application</h2>
+<div class="container">
 
-<h3>Add / Update Student</h3>
-<input id="id" placeholder="ID (for update)">
-<br><br>
-<input id="name" placeholder="Name">
-<input id="department" placeholder="Department">
-<input id="email" placeholder="Email">
-<br><br>
-<button onclick="addStudent()">Add Student</button>
-<button onclick="updateStudent()">Update Student</button>
+    <h2>Student CRUD Application</h2>
 
-<h3>Student List</h3>
-<button onclick="loadStudents()">Load Students</button>
+    <h3>Add / Update Student</h3>
 
-<table border="1">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>NAME</th>
-            <th>DEPT</th>
-            <th>EMAIL</th>
-            <th>ACTION</th>
-        </tr>
-    </thead>
-    <tbody id="studentTable"></tbody>
-</table>
+    <input id="id" placeholder="ID (for update)">
+    <input id="name" placeholder="Name">
+    <input id="department" placeholder="Department">
+    <input id="email" placeholder="Email">
+
+    <br>
+
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="updateStudent()">Update Student</button>
+
+    <h3>Student List</h3>
+
+    <button onclick="loadStudents()">Load Students</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>DEPT</th>
+                <th>EMAIL</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+
+</div>
 
 <script>
 function loadStudents() {
@@ -58,9 +109,9 @@ function loadStudents() {
 
 function addStudent() {
     const student = {
-        name: document.getElementById('name').value,
-        department: document.getElementById('department').value,
-        email: document.getElementById('email').value
+        name: document.getElementById("name").value,
+        department: document.getElementById("department").value,
+        email: document.getElementById("email").value
     };
 
     fetch('/students', {
@@ -71,15 +122,15 @@ function addStudent() {
 }
 
 function updateStudent() {
-    const studentId = document.getElementById('id').value;
+    const id = document.getElementById("id").value;
 
     const student = {
-        name: document.getElementById('name').value,
-        department: document.getElementById('department').value,
-        email: document.getElementById('email').value
+        name: document.getElementById("name").value,
+        department: document.getElementById("department").value,
+        email: document.getElementById("email").value
     };
 
-    fetch(`/students/${studentId}`, {
+    fetch(`/students/${id}`, {
         method: 'PUT',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(student)
